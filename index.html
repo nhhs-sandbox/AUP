@@ -405,7 +405,7 @@ let CAST = {
   wm:{name:"Wei Ming", role:"Classmate", shirt:"#3DBE7A", hair:"#3A2A20", style:"spiky"},
   pr:{name:"Chelsea", role:"Classmate", shirt:"#F5B731", hair:"#2A1A14", style:"long"},
   lim:{name:"Mr Lim", role:"Maths teacher", shirt:"#5C7BD9", hair:"#9AA0AA", style:"short", glasses:true},
-  kai:{name:"Kai", role:"Tech Champion (you)", shirt:"#1FA8A0", hair:"#2B2230", style:"cap"},
+  kai:{name:"Kai", role:"Digital Defender (you)", shirt:"#1FA8A0", hair:"#2B2230", style:"cap"},
   tan:{name:"Mr Tan", role:"ICT Manager, WizHub", shirt:"#2E3F73", hair:"#2B2230", style:"short", glasses:true},
   gp:{name:"gamer_pro88", role:"Online “friend”", style:"hood"},
   unk:{name:"Unknown number", role:"Says it's Wei Ming", style:"hood"}
@@ -491,7 +491,7 @@ const CHIBI = {
 };
 let clipN = 0;
 function person(id, mood){
-  if(id==="kai") return `<img class="person mascot" src="${P().img}" alt="${esc(P().name)}, Tech Champion">`;
+  if(id==="kai") return `<img class="person mascot" src="${P().img}" alt="${esc(P().name)}, Digital Defender">`;
   if(CHIBI[id]) return chibi(CHIBI[id], mood);
   const c = CAST[id]; const cid = "pc" + (++clipN);
   if(c.style==="hood"){
@@ -666,7 +666,7 @@ let SCENES = [
      options:["Share it. Wei Ming is his friend","Say no. Accounts are not for sharing, even with friends","Share it, then change it next month","Ask them to prove they are Wei Ming, then share it"], answer:1,
      explain:"Don't share your accounts with anyone, so that you stay in control of them. A real friend will never ask for your password."}
    ],
-   reveal:"Xiao Nan reported the mean photos to Kai the Tech Champion and refused to share the address or the password. Later, Kai found out the “new number” was really <b>gamer_pro88</b> pretending to be Wei Ming!",
+   reveal:"Xiao Nan reported the mean photos to a teacher and refused to share the address or the password. Later, Kai found out the “new number” was really <b>gamer_pro88</b> pretending to be Wei Ming!",
    revealMood:"surprised",
    evi:{label:"Chat record", text:"No address or password was shared. Cyberbullying reported. Note: gamer_pro88 is a scammer."},
    check:"Did Xiao Nan share a password or personal info?", v:"not"  },
@@ -824,7 +824,7 @@ function dots(n, i){ return `<div class="dots" aria-hidden="true">${Array.from({
 
 /* ---------- Views ---------- */
 let INTRO = [
-  {who:"xn", mood:"worried", text:"Kai! You're a Tech Champion, right? Please, I need your help. My iPad, Ah Pad, has been <b>summoned to WizHub</b>!"},
+  {who:"xn", mood:"worried", text:"Kai! You're a Digital Defender, right? Please, I need your help. My iPad, Ah Pad, has been <b>summoned to WizHub</b>!"},
   {who:"ap", mood:"sad", text:"Hi... I'm <b>Ah Pad</b>, Mark's learning companion. Mr Tan says I might be <b>wiped and returned to factory settings at 8:00 am</b>. All my apps, settings and files that are not backed up would be erased! But I don't even know which rule I broke! My memory is all scrambled..."},
   {who:"tan", text:"Hello, I'm <b>Mr Tan, the ICT Manager</b> here at WizHub. Our system says Ah Pad broke the Acceptable Use Policy. Before 8:00 am, we need to find out <b>which rule</b> he broke and <b>how</b>, so it never happens again."},
   {who:"xn", mood:"worried", text:"I really don't know what went wrong. Kai, can you help me solve this mystery?"},
@@ -844,7 +844,7 @@ function vIntro(){
 function nameParts(){ const i = S.name.indexOf(" "); return i < 0 ? {cls:S.name, full:""} : {cls:S.name.slice(0,i), full:S.name.slice(i+1)}; }
 function vSignin(err){
   return `${topBar()}
-  ${stage({who:"kai", text:`Before we start, sign in with your own name the way you would for an online lesson: <b>[Class] [Name]</b>. You'll be playing as ${P().name}, Tech Champion. The clock starts at <b>7:40 am</b> when you open the case file. You have <b>20 minutes</b> before Ah Pad is wiped!`})}
+  ${stage({who:"kai", text:`Before we start, sign in with your own name the way you would for an online lesson: <b>[Class] [Name]</b>. You'll be playing as ${P().name}, Digital Defender. The clock starts at <b>7:40 am</b> when you open the case file. You have <b>20 minutes</b> before Ah Pad is wiped!`})}
   <form class="card" id="signin" novalidate>
     <div class="field-row">
       <div class="field"><label for="dclass">Class</label>
@@ -1070,7 +1070,7 @@ function vEnd(){
   <div class="cert">${ahPad("cheer","SOLVED")}
     <dl>
       <dt>Student</dt><dd>${esc(S.name)}</dd>
-      <dt>Played as</dt><dd>${P().name} ${P().cn}, Tech Champion</dd>
+      <dt>Played as</dt><dd>${P().name} ${P().cn}, Digital Defender</dd>
       <dt>Rank</dt><dd>${rank(S.score)}</dd>
       <dt>Score</dt><dd>${S.score} / ${TOTAL} correct on first try</dd>
       <dt>Solved at</dt><dd>${S.startAt ? storyTime(msLeft()) + " am, with " + mmss(msLeft()) + " to spare" : "-"}</dd>
@@ -1091,7 +1091,7 @@ const P = () => PERSONAS[S.persona] || PERSONAS.boy;
 const OWNER = {name:"Mark", cn:"", slug:"mark", init:"MK", their:"his"};
 const BASE = JSON.stringify({CAST, VERDICTS, SCENES, DEDUCE, VERDICT, INTRO, BOARD_LINES});
 function applyPersona(){
-  const o = OWNER, p = P(); // o = Ah Pad's owner (always Mark), p = the player, the Tech Champion (the chosen mascot)
+  const o = OWNER, p = P(); // o = Ah Pad's owner (always Mark), p = the player, the Digital Defender (the chosen mascot)
   const txt = BASE.split("Xiao Nan").join("\u0001").split("小南").join(o.cn).split("xiaonan").join(o.slug)
     .split("{their}").join(o.their).split("{INIT}").join(o.init).split("\u0001").join(o.name).split("Kai").join(p.name);
   ({CAST, VERDICTS, SCENES, DEDUCE, VERDICT, INTRO, BOARD_LINES} = JSON.parse(txt));
@@ -1099,7 +1099,7 @@ function applyPersona(){
 function vPersona(){
   return `${topBar()}
   <div class="hero"><span class="tag">Case file #103 · Nan Hua High School · WizHub <em>Confidential</em></span><h1>The Case of <span>Ah Pad</span></h1><p class="muted">A detective mystery about using your iPad the right way. About 20 minutes.</p></div>
-  <section><h2>Choose your character</h2><p class="muted">You play as a <b>Tech Champion</b> on duty at WizHub. Your schoolmate Mark needs your help to find out why his iPad, Ah Pad, was summoned.</p>
+  <section><h2>Choose your character</h2><p class="muted">You play as a <b>Digital Defender</b> on duty at WizHub. Your schoolmate Mark needs your help to find out why his iPad, Ah Pad, was summoned.</p>
   <div class="personas">${["boy","girl"].map(k=>{ const p = PERSONAS[k]; return `<button class="persona ${S.persona===k?"sel":""}" data-act="pickPersona" data-k="${k}" aria-pressed="${S.persona===k}">
       <img src="${p.img}" alt="${p.name}, Nan Hua High School mascot">
       <span class="pname">${p.name} <span lang="zh">${p.cn}</span></span>
